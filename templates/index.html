@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Price Prediction</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🏠 House Price Prediction</h1>
+
+        <form action="/predict" method="POST">
+
+            <label for="OverallQual">Overall Quality (1 - 10)</label>
+            <input
+                type="number"
+                id="OverallQual"
+                name="OverallQual"
+                min="1"
+                max="10"
+                placeholder="Enter Overall Quality"
+                required>
+
+            <label for="GrLivArea">Living Area (sq ft)</label>
+            <input
+                type="number"
+                id="GrLivArea"
+                name="GrLivArea"
+                min="100"
+                max="10000"
+                placeholder="Enter Living Area"
+                required>
+
+            <label for="GarageCars">Garage Cars</label>
+            <input
+                type="number"
+                id="GarageCars"
+                name="GarageCars"
+                min="0"
+                max="5"
+                placeholder="Enter Garage Capacity"
+                required>
+
+            <label for="GarageArea">Garage Area (sq ft)</label>
+            <input
+                type="number"
+                id="GarageArea"
+                name="GarageArea"
+                min="0"
+                max="2000"
+                placeholder="Enter Garage Area"
+                required>
+
+            <label for="TotalBsmtSF">Basement Area (sq ft)</label>
+            <input
+                type="number"
+                id="TotalBsmtSF"
+                name="TotalBsmtSF"
+                min="0"
+                max="6000"
+                placeholder="Enter Basement Area"
+                required>
+
+            <label for="FullBath">Full Bathrooms</label>
+            <input
+                type="number"
+                id="FullBath"
+                name="FullBath"
+                min="0"
+                max="10"
+                placeholder="Enter Number of Bathrooms"
+                required>
+
+            <label for="YearBuilt">Year Built</label>
+            <input
+                type="number"
+                id="YearBuilt"
+                name="YearBuilt"
+                min="1800"
+                max="2026"
+                placeholder="Enter Year Built"
+                required>
+
+            <button type="submit">Predict Price</button>
+
+            <button type="reset" class="reset-btn">Reset</button>
+
+        </form>
+
+        {% if prediction_text %}
+        <div class="result-card">
+
+            <h2>Prediction Result</h2>
+
+            <p>{{ prediction_text }}</p>
+
+            <small>Thank you for using our House Price Predictor!</small>
+
+        </div>
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>
